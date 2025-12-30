@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>UNIT–2 CSS Demo</title>
+
+<!-- INTERNAL CSS -->
+<style>
+/* Universal Selector */
+* {
+  font-family: Arial;
+}
+
+/* Element Selector */
+body {
+  background-color: #f4f4f4;
+}
+
+/* ID Selector */
+#box {
+  background-color: lightblue;
+  border: 2px solid black;
+  padding: 20px;
+  margin: 20px;
+}
+
+/* Class Selector */
+.text {
+  color: green;
+  font-size: 18px;
+}
+
+/* Group Selector */
+h2, h3 {
+  color: darkblue;
+}
+
+/* Descendant Selector */
+div p {
+  color: brown;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  body {
+    background-color: lightgray;
+  }
+}
+</style>
+
+<!--
+EXTERNAL CSS (Explanation for Viva):
+<link rel="stylesheet" href="style.css">
+-->
+</head>
+
+<body>
+
+<h2>UNIT–2: CSS Styling</h2>
+
+<!-- INLINE CSS -->
+<p style="color:red; font-weight:bold;">
+This paragraph uses INLINE CSS
+</p>
+
+<div id="box">
+  <h3>Box Model Example</h3>
+  <p class="text">
+    This div demonstrates margin, padding, border, and background.
+  </p>
+</div>
+
+<div>
+  <p>This is descendant selector example.</p>
+</div>
+
+<!-- div & span -->
+<div>
+  This is a <span style="color:blue;">SPAN</span> inside a DIV.
+</div>
+
+</body>
+</html>

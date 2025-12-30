@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>UNIT–4 DOM & Events</title>
+
+<style>
+.box {
+  padding: 10px;
+  background-color: lightblue;
+  margin: 10px;
+}
+.hide {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>UNIT–4: DOM Manipulation & Events</h2>
+
+<!-- getElementById & innerHTML -->
+<h3>DOM Access</h3>
+<p id="demo">Original Text</p>
+<button onclick="changeText()">Change Text</button>
+
+<!-- querySelector -->
+<h3>querySelector Example</h3>
+<p class="q">This is selected using querySelector</p>
+<button onclick="selectText()">Select Text</button>
+
+<!-- Show / Hide -->
+<h3>Show / Hide Element</h3>
+<button onclick="toggleBox()">Show / Hide Box</button>
+<div id="box" class="box">This box can be hidden</div>
+
+<!-- Event Listener -->
+<h3>Event Listener</h3>
+<button id="eventBtn">Click Me</button>
+
+<!-- Keyboard Event -->
+<h3>Keyboard Event</h3>
+<input type="text" id="keyInput" placeholder="Type something">
+
+<!-- Create & Remove Element -->
+<h3>Create & Remove Element</h3>
+<button onclick="addItem()">Add Item</button>
+<button onclick="removeItem()">Remove Item</button>
+<ul id="list"></ul>
+
+<!-- Canvas -->
+<h3>Canvas Drawing</h3>
+<canvas id="myCanvas" width="200" height="100" style="border:1px solid black;"></canvas>
+
+<script>
+// getElementById & innerHTML
+function changeText() {
+  document.getElementById("demo").innerHTML = "Text Changed!";
+}
+
+// querySelector
+function selectText() {
+  document.querySelector(".q").style.color = "red";
+}
+
+// Show / Hide using class
+function toggleBox() {
+  document.getElementById("box").classList.toggle("hide");
+}
+
+// Event Listener
+let btn = document.getElementById("eventBtn");
+btn.addEventListener("click", function() {
+  alert("Button clicked using addEventListener");
+});
+
+// Keyboard Event
+document.getElementById("keyInput").addEventListener("keyup", function() {
+  console.log("Key pressed");
+});
+
+// Create element
+function addItem() {
+  let li = document.createElement("li");
+  li.textContent = "New Item";
+  document.getElementById("list").appendChild(li);
+}
+
+// Remove element
+function removeItem() {
+  let list = document.getElementById("list");
+  if (list.lastChild) {
+    list.removeChild(list.lastChild);
+  }
+}
+
+// Canvas Drawing
+let c = document.getElementById("myCanvas");
+let ctx = c.getContext("2d");
+ctx.fillStyle = "green";
+ctx.fillRect(30, 20, 100, 50);
+</script>
+
+</body>
+</html>
